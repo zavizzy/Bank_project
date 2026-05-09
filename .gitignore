@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Виртуальное окружение
+.venv/
+venv/
+ENV/
+env/
+
+# База данных
+*.sqlite3
+db.sqlite3
+
+# Django
+*.log
+*.pot
+*.pyc
+local_settings.py
+settings_local.py
+staticfiles/
+static/
+media/
+
+# Секреты
+.env
+.secrets
+config.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Миграции? (обычно их хранят в репо, но если много мусора)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# Логи
+logs/
+*.log
+
+# Отладка
+*.db
+*.pid
+
+# Файлы с паролями
+*secret*
+*password*
+*.key
+*.pem

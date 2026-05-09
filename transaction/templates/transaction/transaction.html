@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/transaction.css' %}">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">Перевод средств</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="user-info mb-4">
+                            <h5>Отправитель: <strong>{{ from_user.username }}</strong></h5>
+                            {% if balance_info %}
+                            <div class="balance-info">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="balance-card minus">
+                                            <small>Расходы (отправлено)</small>
+                                            <h4 class="text-danger">{{ balance_info.0 }} ₽</h4>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="balance-card plus">
+                                            <small>Доходы (получено)</small>
+                                            <h4 class="text-success">{{ balance_info.1 }} ₽</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="total-balance mt-2 text-center">
+                                    <strong>Текущий баланс:</strong>
+                                    <span class="{% if balance_info.1|add:balance_info.0 >= 0 %}text-success{% else %}text-danger{% endif %}">
+                                        {{ balance_info.1|add:balance_info.0 }} ₽
+                                    </span>
+                                    {% if message %}
+                                    	<div>{{ message }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="second_name" class="form-label">Получатель</label>
+                                <select class="form-select" id="second_name" name="second_name" required>
+                                    <option value="" disabled selected>Выберите пользователя</option>
+                                    {% for user in users %}
+                                        {% if user.id != from_user.id %}
+                                            <option value="{{ user.username }}">{{ user.username }}</option>
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="count" class="form-label">Сумма перевода (₽)</label>
+                                <input type="number" class="form-control" id="count" name="count"
+                                       step="0.01" min="0.01" required>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Отправить перевод</button>
+                            </div>
+                        </form>
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} mt-3" role="alert">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+</body>
+</html>

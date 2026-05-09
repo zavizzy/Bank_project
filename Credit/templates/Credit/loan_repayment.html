@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погашение кредита</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/credit_styles.css' %}">
+</head>
+<body>
+    <div class="credit-container">
+        <div class="credit-card">
+            <h2>🏦 Погашение кредита</h2>
+
+            <!-- Сообщения об ошибках/успехе -->
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+            {% if success %}
+                <div class="alert alert-success">{{ success }}</div>
+            {% endif %}
+
+            <!-- Информация о пользователе -->
+            <div class="user-info">
+                <h5>👤 Имя пользователя: {{ username }}</h5>
+            </div>
+
+            <!-- Информация о текущем кредите -->
+            <div class="credit-info">
+                <div class="credit-info-item">
+                    <span class="credit-info-label">💰 Остаток по кредиту:</span>
+                    <span class="credit-info-value">{{ count_of_loan }} ₽</span>
+                </div>
+                <div class="credit-info-item">
+                    <span class="credit-info-label">📈 Процентная ставка:</span>
+                    <span class="credit-info-value">{{ percent }}% годовых</span>
+                </div>
+                <div class="credit-info-item">
+                    <span class="credit-info-label">📅 Срок кредита:</span>
+                    <span class="credit-info-value">{{ count_of_time }} месяцев</span>
+                </div>
+                <div class="credit-info-item">
+                    <span class="credit-info-label">📆 Дата выдачи:</span>
+                    <span class="credit-info-value">{{ start_date }}</span>
+                </div>
+            </div>
+
+            <!-- Простой расчёт процентов (опционально) -->
+            <div class="alert alert-info">
+                <small>💡 Примерный ежемесячный платёж: {{ monthly_payment|default:"—" }} ₽</small>
+            </div>
+
+            <!-- Форма погашения -->
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label class="form-label">💸 Сумма погашения (руб.)</label>
+                    <input type="number" name="count" class="form-control"
+                           placeholder="Введите сумму" min="1" required>
+                    <div class="text-muted">Введите сумму, которую хотите внести</div>
+                </div>
+
+                <button type="submit" class="btn-credit btn-repayment">💳 Погасить кредит</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
