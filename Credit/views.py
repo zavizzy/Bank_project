@@ -9,6 +9,20 @@ from .credit_payment import repay_credit, get_credit_info
 
 @login_required
 def get_credit(request):
+    """
+    Оформление кредита пользователем.
+
+    GET: показывает страницу оформления кредита.
+    POST: создаёт кредит, если у пользователя нет активного.
+          Создаёт транзакцию от BANK1 к пользователю.
+          Сохраняет CreditInfo со статусом 'Active'.
+
+    Параметры:
+        request: HttpRequest — объект HTTP-запроса
+
+    Возвращает:
+        HttpResponse: рендер страницы Credit/index.html с сообщением об успехе или ошибке
+    """
     username = request.user
 
     if request.method == 'POST':
@@ -56,6 +70,20 @@ def get_credit(request):
 
 @login_required
 def loan_repayment(request):
+    """
+    Погашение кредита.
+
+    GET: показывает информацию об активном кредите.
+    POST: выполняет платёж через repay_credit.
+          При успехе показывает остаток долга или сообщение о полном погашении.
+          При ошибке показывает предупреждение.
+
+    Параметры:
+        request: HttpRequest — объект HTTP-запроса
+
+    Возвращает:
+        HttpResponse: рендер страницы Credit/loan_repayment.html с данными кредита или сообщением
+    """
     username = request.user
 
     if request.method == 'GET':
@@ -110,6 +138,7 @@ def loan_repayment(request):
             'username': username.username,
             'success': f'✅ Платёж на {count} руб принят. Остаток долга: {result["new_balance"]} руб'
         })
+
     credit_info = get_credit_info(username)
     return render(request, 'Credit/loan_repayment.html', {
         'username': username.username,

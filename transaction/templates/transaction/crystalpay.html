@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form method="post">
+    {% csrf_token %}
+    <div>
+        <input type="number" name="count">
+        <input type="submit">
+        {% if answer %}
+            <h2> {{ answer }}</h2>
+        {% endif %}
+    </div>
+</form>
+</body>
+</html>

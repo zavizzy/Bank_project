@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная | Банк</title>
+    <link rel="stylesheet" href="{% static 'css/home_style.css' %}">
+</head>
+<body>
+<div class="home-container">
+    <!-- Шапка с выпадающим меню -->
+    <div class="navbar">
+        <div class="logo">
+            🏦 Мо<span>Банк</span>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropdown-btn">
+                📋 Меню ▼
+            </button>
+            <div class="dropdown-content">
+                <!-- Раскомментировал и исправил ссылки -->
+                <a href="{% url 'home' %}">🏠 Главная</a>
+                <a href="{% url 'get_credit' %}">💰 Взять кредит</a>
+                <a href="{% url 'loan_repayment' %}">📉 Погасить кредит</a>
+                <a href="{% url 'add_money' %}">🏧 Пополнить счёт</a>
+                <a href="{% url 'withdraw_money' %}">💸 Снять деньги</a>
+                <a href="{% url 'transaction' %}">📊 Переводы</a>
+
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'login_user' %}">🔑 Войти</a>
+                    <a href="{% url 'register' %}">📝 Регистрация</a>
+                {% else %}
+                    <a href="{% url 'logout' %}" style="color: #dc3545;">🚪 Выйти</a>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if user.is_authenticated %}
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div class="user-name">{{ user.username }}</div>
+                <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">🚪</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Герой секция -->
+    <div class="hero">
+        <h1>Добро пожаловать в Мо Банк</h1>
+        <p>Ваши финансы под надёжной защитой</p>
+    </div>
+
+    <!-- Кнопки быстрых действий -->
+    <div class="action-buttons">
+        <a href="{% url 'get_credit' %}" class="btn-action btn-primary">💰 Взять кредит</a>
+        <a href="{% url 'transaction' %}" class="btn-action btn-success">📊 Переводы</a>
+    </div>
+
+    <!-- Секция функций банка -->
+    <div class="features">
+        <h2 class="section-title">Что мы предлагаем</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Кредиты</h3>
+                <p>Оформление кредитов под низкие проценты. Быстрое одобрение и удобные условия погашения.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏧</div>
+                <h3>Банкоматы</h3>
+                <p>Пополнение и снятие денег в любое время. Все операции безопасны и защищены.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Переводы</h3>
+                <p>Мгновенные переводы между пользователями. Без комиссий и ограничений.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Безопасность</h3>
+                <p>Ваши данные и средства надёжно зашифрованы. Мы гарантируем сохранность.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Проценты</h3>
+                <p>Честная система начисления процентов. Вы платите только за фактическое время пользования.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>24/7</h3>
+                <p>Доступ к банковским услугам круглосуточно. В любое время и в любом месте.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <div class="footer">
+        <p>&copy; 2024 Мо Банк. Все права защищены.</p>
+        <p>Ваше доверие — наша ценность</p>
+    </div>
+</div>
+</body>
+</html>

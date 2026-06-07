@@ -11,11 +11,24 @@ User = get_user_model()
 @receiver(post_save, sender=User)
 def create_bank_transaction(sender, instance, created, **kwargs):
     """
-    Сигнал: автоматически создаёт нулевую транзакцию от банка
-    при создании нового пользователя
+    Автоматическое создание нулевой транзакции от банка при регистрации нового пользователя.
+
+    Срабатывает после сохранения модели User.
+    Находит пользователя BANK1 и создаёт транзакцию с нулевой суммой,
+    которая служит маркером создания аккаунта в системе.
+
+    Параметры сигнала:
+        sender: Model — модель User
+        instance: User — созданный/обновлённый объект пользователя
+        created: bool — True если объект только что создан, False если обновлён
+        **kwargs: dict — дополнительные аргументы сигнала
+
+    Возвращает:
+        None
     """
+    # Только при создании нового пользователя, не при обновлении
     if not created:
-        return  # Только при создании нового пользователя, не при обновлении
+        return
 
     print(f"🔔 Сигнал: создаём нулевую транзакцию для {instance.username} (id={instance.id})")
 
@@ -36,8 +49,8 @@ def create_bank_transaction(sender, instance, created, **kwargs):
 
     # Создаём транзакцию от банка к новому пользователю
     transaction = Transactions(
-        from_who=bank_user,  # или from_who_id=bank_user.id
-        to_who=instance,  # или to_who_id=instance.id
+        from_who=bank_user,      # или from_who_id=bank_user.id
+        to_who=instance,         # или to_who_id=instance.id
         count=0,
         date_time=current_datetime,
         hash_code=hash_value

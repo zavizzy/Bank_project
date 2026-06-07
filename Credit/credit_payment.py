@@ -10,6 +10,26 @@ User = get_user_model()
 
 
 def repay_credit(user, payment_amount):
+    """
+    Внесение платежа по активному кредиту.
+
+    Начисляет проценты с последнего платежа, списывает сначала проценты,
+    затем основную сумму долга. Обновляет баланс и статус кредита.
+    Создаёт транзакцию перевода от пользователя к BANK1.
+
+    Параметры:
+        user: User — объект пользователя, вносящего платёж
+        payment_amount: Decimal|str|int|float — сумма платежа
+
+    Возвращает:
+        dict | None — словарь с результатами платежа:
+            - interest_paid: float — сумма погашенных процентов
+            - principal_paid: float — сумма погашенного тела кредита
+            - new_balance: float — новый остаток долга
+            - is_closed: bool — закрыт ли кредит полностью
+            - transaction_id: int — ID созданной транзакции
+        Возвращает None, если активный кредит не найден
+    """
     try:
         credit = CreditInfo.objects.get(user=user, status='Active')
     except CreditInfo.DoesNotExist:
@@ -51,6 +71,7 @@ def repay_credit(user, payment_amount):
         print(f"🎉 КРЕДИТ ПОЛНОСТЬЮ ПОГАШЕН! 🎉")
 
     credit.save()
+
     bank = User.objects.get(username='BANK1')
     hashcode = hash_code(user.id, bank.id, float(payment), current_date)
 
@@ -72,7 +93,28 @@ def repay_credit(user, payment_amount):
 
 
 def get_credit_info(user):
+    """
+    Получение полной информации об активном кредите пользователя.
 
+    Рассчитывает накопленные проценты с момента последнего начисления.
+
+    Параметры:
+        user: User — объект пользователя
+
+    Возвращает:
+        dict | None — словарь с информацией о кредите:
+            - credit_id: int — ID кредита
+            - original_amount: float — первоначальная сумма кредита
+            - balance: float — текущий остаток долга
+            - percent: float — процентная ставка
+            - months_total: int — срок кредита в месяцах
+            - start_date: DateTime — дата выдачи
+            - last_interest_date: DateTime — дата последнего начисления процентов
+            - accrued_interest: float — накопленные проценты
+            - total_debt: float — общий долг (остаток + проценты)
+            - status: str — статус кредита
+        Возвращает None, если активный кредит не найден
+    """
     try:
         credit = CreditInfo.objects.get(user=user, status='Active')
     except CreditInfo.DoesNotExist:
